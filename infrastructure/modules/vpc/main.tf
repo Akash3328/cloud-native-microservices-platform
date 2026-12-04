@@ -1,7 +1,7 @@
 # VPC
 resource "aws_vpc" "main" {
   cidr_block           = var.vpc_cidr
-  enable_dns_hostnames = true  # Required for EKS
+  enable_dns_hostnames = true # Required for EKS
   enable_dns_support   = true
 
   tags = {
@@ -31,7 +31,7 @@ resource "aws_subnet" "public" {
   tags = {
     Name                                        = "${var.cluster_name}-public-${var.availability_zones[count.index]}"
     "kubernetes.io/cluster/${var.cluster_name}" = "shared"
-    "kubernetes.io/role/elb"                    = "1"  # ALB controller uses this tag
+    "kubernetes.io/role/elb"                    = "1" # ALB controller uses this tag
   }
 }
 

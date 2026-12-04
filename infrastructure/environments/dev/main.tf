@@ -1,4 +1,6 @@
 terraform {
+  required_version = ">= 1.7.0"
+
   required_providers {
     aws = {
       source  = "hashicorp/aws"
@@ -24,11 +26,22 @@ module "vpc" {
 module "eks" {
   source = "../../modules/eks"
 
-  cluster_name       = var.cluster_name
-  public_subnet_ids  = module.vpc.public_subnet_ids
-  private_subnet_ids = module.vpc.private_subnet_ids
-  node_instance_type = "t3.medium"
-  desired_nodes      = 2
-  min_nodes          = 1
-  max_nodes          = 4
+  cluster_name    = var.cluster_name
+  cluster_version = var.cluster_version
+  vpc_id          = module.vpc.vpc_id
+  # Node groups run in private subnets. The VPC module still tags public
+  # subnets for internet-facing load balancers once an ingress controller exists.
+  subnet_ids = module.vpc.private_subnet_ids
+
+  node_groups = {
+    default = {
+      instance_types = [var.node_instance_type]
+      capacity_type  = "ON_DEMAND"
+      scaling_config = {
+        desired_size = var.desired_nodes
+        min_size     = var.min_nodes
+        max_size     = var.max_nodes
+      }
+    }
+  }
 }

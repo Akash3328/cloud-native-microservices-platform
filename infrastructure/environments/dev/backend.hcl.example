@@ -1,0 +1,16 @@
+# Copy to backend.hcl and replace the placeholders with values you own.
+# backend.hcl is gitignored because it is environment-specific.
+#
+# Create the bucket and lock table first:
+#   cd ../../backend
+#   terraform init
+#   terraform apply
+#
+# Then from this directory:
+#   terraform init -backend-config=backend.hcl
+
+bucket         = "your-unique-terraform-state-bucket"
+key            = "dev/terraform.tfstate"
+region         = "us-east-1"
+dynamodb_table = "terraform-state-lock"
+encrypt        = true

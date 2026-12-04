@@ -6,6 +6,7 @@ variable "cluster_name" {
 variable "cluster_version" {
   description = "Kubernetes version"
   type        = string
+  default     = "1.29"
 }
 
 variable "vpc_id" {
