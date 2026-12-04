@@ -1,329 +1,444 @@
-<svg viewBox="0 0 1100 780" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI', Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
-  <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#0f1117;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#1a1d2e;stop-opacity:1" />
-    </linearGradient>
-    <linearGradient id="devGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#1e3a5f;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#0d2137;stop-opacity:1" />
-    </linearGradient>
-    <linearGradient id="ciGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#2d1b4e;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#1a0f2e;stop-opacity:1" />
-    </linearGradient>
-    <linearGradient id="awsGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#1a3320;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#0d1f12;stop-opacity:1" />
-    </linearGradient>
-    <linearGradient id="k8sGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#1f2d4a;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#111e33;stop-opacity:1" />
-    </linearGradient>
-    <linearGradient id="monGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#3a1f0f;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#221208;stop-opacity:1" />
-    </linearGradient>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#4a9eff" />
-    </marker>
-    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#4ade80" />
-    </marker>
-    <marker id="arrow-purple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#a78bfa" />
-    </marker>
-    <marker id="arrow-orange" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#fb923c" />
-    </marker>
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
-      <feMerge>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <filter id="shadow">
-      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity="0.5"/>
-    </filter>
-  </defs>
+<svg viewBox="0 0 1200 860" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI',Arial,sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+  <style>
+    .label-sm { font-size:9px; fill:#94a3b8; }
+    .label-xs { font-size:8px; fill:#64748b; }
+    .label-md { font-size:10px; fill:#e2e8f0; font-weight:600; }
+    .label-hd { font-size:11px; font-weight:700; letter-spacing:1px; }
+    .pill-green { fill:#166534; stroke:#22c55e; stroke-width:1; }
+    .pill-blue  { fill:#1e3a5f; stroke:#3b82f6; stroke-width:1; }
+    .pill-purple{ fill:#2d1b4e; stroke:#7c3aed; stroke-width:1; }
+    .pill-orange{ fill:#431407; stroke:#ea580c; stroke-width:1; }
+    .pill-gray  { fill:#1e293b; stroke:#334155; stroke-width:1; }
+    .zone-label { font-size:9px; font-weight:700; letter-spacing:1.5px; }
+  </style>
 
-  <!-- Background -->
-  <rect width="1100" height="780" fill="url(#bgGrad)" rx="12"/>
+  <!-- Arrow markers -->
+  <marker id="a-blue" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+    <polygon points="0,0 7,3.5 0,7" fill="#3b82f6"/>
+  </marker>
+  <marker id="a-green" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+    <polygon points="0,0 7,3.5 0,7" fill="#22c55e"/>
+  </marker>
+  <marker id="a-purple" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+    <polygon points="0,0 7,3.5 0,7" fill="#7c3aed"/>
+  </marker>
+  <marker id="a-orange" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+    <polygon points="0,0 7,3.5 0,7" fill="#ea580c"/>
+  </marker>
+  <marker id="a-gray" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+    <polygon points="0,0 7,3.5 0,7" fill="#475569"/>
+  </marker>
 
-  <!-- Title -->
-  <text x="550" y="38" text-anchor="middle" fill="#e2e8f0" font-size="18" font-weight="700" letter-spacing="1">Cloud Native Microservices Platform — DevOps Pipeline</text>
-  <text x="550" y="58" text-anchor="middle" fill="#64748b" font-size="11">AWS EKS · Terraform · Docker · GitHub Actions · ArgoCD · Prometheus · Grafana</text>
+  <!-- Drop shadow -->
+  <filter id="sh" x="-5%" y="-5%" width="115%" height="115%">
+    <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity="0.6"/>
+  </filter>
 
-  <!-- ───── LANE 1: DEVELOPER ───── -->
-  <rect x="20" y="72" width="175" height="140" rx="8" fill="url(#devGrad)" stroke="#2563eb" stroke-width="1.2" filter="url(#shadow)"/>
-  <text x="107" y="90" text-anchor="middle" fill="#93c5fd" font-size="10" font-weight="700" letter-spacing="1">DEVELOPER</text>
+  <!-- Subtle glow for running indicators -->
+  <filter id="glow-green">
+    <feGaussianBlur stdDeviation="2" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
 
-  <!-- Git icon substitute -->
-  <rect x="38" y="100" width="60" height="52" rx="6" fill="#1e3a5f" stroke="#3b82f6" stroke-width="1"/>
-  <text x="68" y="122" text-anchor="middle" fill="#f97316" font-size="16" font-weight="900">⎇</text>
-  <text x="68" y="138" text-anchor="middle" fill="#93c5fd" font-size="8.5">Git Commit</text>
-  <text x="68" y="149" text-anchor="middle" fill="#64748b" font-size="7.5">Push to GitHub</text>
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- BACKGROUND                                                   -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<rect width="1200" height="860" fill="#0b0f1a" rx="12"/>
 
-  <rect x="112" y="100" width="68" height="52" rx="6" fill="#1e3a5f" stroke="#3b82f6" stroke-width="1"/>
-  <text x="146" y="118" text-anchor="middle" fill="#fff" font-size="11">📋</text>
-  <text x="146" y="132" text-anchor="middle" fill="#93c5fd" font-size="8.5">Pull Request</text>
-  <text x="146" y="143" text-anchor="middle" fill="#64748b" font-size="7.5">Code Review</text>
+<!-- Title bar -->
+<rect x="0" y="0" width="1200" height="48" fill="#0d1424" rx="12"/>
+<rect x="0" y="36" width="1200" height="12" fill="#0d1424"/>
+<text x="600" y="20" text-anchor="middle" fill="#e2e8f0" font-size="15" font-weight="700" letter-spacing="0.5">Cloud Native Microservices Platform</text>
+<text x="600" y="37" text-anchor="middle" fill="#475569" font-size="10">AWS EKS · Terraform · Docker · GitHub Actions · ArgoCD · us-east-1</text>
 
-  <rect x="38" y="162" width="142" height="38" rx="5" fill="#0f2240" stroke="#1d4ed8" stroke-width="0.8"/>
-  <text x="109" y="177" text-anchor="middle" fill="#bfdbfe" font-size="8">Repos: Platform + App</text>
-  <text x="109" y="189" text-anchor="middle" fill="#64748b" font-size="7.5">Two-repo GitOps strategy</text>
+<!-- Status bar -->
+<rect x="20" y="54" width="1160" height="28" rx="5" fill="#0f1a2e" stroke="#1e3a5f" stroke-width="1"/>
+<circle cx="40" cy="68" r="5" fill="#22c55e" filter="url(#glow-green)"/>
+<text x="52" y="72" fill="#22c55e" font-size="9" font-weight="700">CLUSTER HEALTHY</text>
+<text x="160" y="72" fill="#475569" font-size="9">|</text>
+<circle cx="176" cy="68" r="4" fill="#22c55e"/>
+<text x="188" y="72" fill="#94a3b8" font-size="9">EKS v1.29 · 2 nodes · t3.medium</text>
+<text x="380" y="72" fill="#475569" font-size="9">|</text>
+<circle cx="396" cy="68" r="4" fill="#22c55e"/>
+<text x="408" y="72" fill="#94a3b8" font-size="9">ArgoCD Synced</text>
+<text x="510" y="72" fill="#475569" font-size="9">|</text>
+<circle cx="526" cy="68" r="4" fill="#22c55e"/>
+<text x="538" y="72" fill="#94a3b8" font-size="9">14 services Running</text>
+<text x="660" y="72" fill="#475569" font-size="9">|</text>
+<circle cx="676" cy="68" r="4" fill="#22c55e"/>
+<text x="688" y="72" fill="#94a3b8" font-size="9">ECR · 4 image repos</text>
+<text x="800" y="72" fill="#475569" font-size="9">|</text>
+<circle cx="816" cy="68" r="4" fill="#22c55e"/>
+<text x="828" y="72" fill="#94a3b8" font-size="9">Terraform State · S3 + DynamoDB</text>
+<text x="1030" y="72" fill="#475569" font-size="9">|</text>
+<circle cx="1046" cy="68" r="4" fill="#f59e0b"/>
+<text x="1058" y="72" fill="#94a3b8" font-size="9">Region: us-east-1</text>
 
-  <!-- ───── LANE 2: CI — GITHUB ACTIONS ───── -->
-  <rect x="210" y="72" width="175" height="140" rx="8" fill="url(#ciGrad)" stroke="#7c3aed" stroke-width="1.2" filter="url(#shadow)"/>
-  <text x="297" y="90" text-anchor="middle" fill="#c4b5fd" font-size="10" font-weight="700" letter-spacing="1">CI · GITHUB ACTIONS</text>
 
-  <rect x="224" y="100" width="147" height="30" rx="5" fill="#2d1b4e" stroke="#7c3aed" stroke-width="0.8"/>
-  <text x="297" y="112" text-anchor="middle" fill="#c4b5fd" font-size="8.5">🔍 terraform fmt + validate</text>
-  <text x="297" y="124" text-anchor="middle" fill="#64748b" font-size="7.5">On every PR to infrastructure/</text>
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- ROW 1: DEVELOPER → GITHUB ACTIONS → ECR                    -->
+<!-- ═══════════════════════════════════════════════════════════ -->
 
-  <rect x="224" y="136" width="147" height="30" rx="5" fill="#2d1b4e" stroke="#7c3aed" stroke-width="0.8"/>
-  <text x="297" y="148" text-anchor="middle" fill="#c4b5fd" font-size="8.5">🐳 Docker Build + Push</text>
-  <text x="297" y="160" text-anchor="middle" fill="#64748b" font-size="7.5">Multi-stage · Push to ECR</text>
+<!-- ── DEVELOPER box ── -->
+<rect x="20" y="94" width="175" height="135" rx="8" fill="#0d1a2e" stroke="#1e40af" stroke-width="1.2" filter="url(#sh)"/>
+<text x="107" y="111" text-anchor="middle" class="zone-label" fill="#60a5fa">DEVELOPER</text>
 
-  <rect x="224" y="172" width="147" height="28" rx="5" fill="#2d1b4e" stroke="#7c3aed" stroke-width="0.8"/>
-  <text x="297" y="184" text-anchor="middle" fill="#c4b5fd" font-size="8.5">🛡️ Trivy + SonarQube Scan</text>
-  <text x="297" y="196" text-anchor="middle" fill="#64748b" font-size="7.5">Image + SAST security scan</text>
+<rect x="32" y="118" width="72" height="50" rx="5" class="pill-blue"/>
+<text x="68" y="135" text-anchor="middle" font-size="18">⎇</text>
+<text x="68" y="149" text-anchor="middle" fill="#93c5fd" font-size="8.5" font-weight="600">git commit</text>
+<text x="68" y="160" text-anchor="middle" class="label-xs">feature branch</text>
 
-  <!-- ───── LANE 3: AWS INFRA ───── -->
-  <rect x="400" y="72" width="310" height="140" rx="8" fill="url(#awsGrad)" stroke="#16a34a" stroke-width="1.2" filter="url(#shadow)"/>
-  <text x="555" y="90" text-anchor="middle" fill="#86efac" font-size="10" font-weight="700" letter-spacing="1">AWS INFRASTRUCTURE · TERRAFORM</text>
+<rect x="114" y="118" width="68" height="50" rx="5" class="pill-blue"/>
+<text x="148" y="135" text-anchor="middle" font-size="16">📋</text>
+<text x="148" y="149" text-anchor="middle" fill="#93c5fd" font-size="8.5" font-weight="600">Pull Request</text>
+<text x="148" y="160" text-anchor="middle" class="label-xs">code review</text>
 
-  <rect x="414" y="100" width="85" height="52" rx="6" fill="#1a3320" stroke="#22c55e" stroke-width="1"/>
-  <text x="456" y="118" text-anchor="middle" fill="#fff" font-size="13">🪣</text>
-  <text x="456" y="132" text-anchor="middle" fill="#86efac" font-size="8.5">S3 Backend</text>
-  <text x="456" y="143" text-anchor="middle" fill="#64748b" font-size="7">Remote State</text>
+<rect x="32" y="178" width="150" height="40" rx="5" fill="#071428" stroke="#1e3a5f" stroke-width="0.8"/>
+<text x="107" y="193" text-anchor="middle" fill="#60a5fa" font-size="8.5" font-weight="600">Two-Repo GitOps Strategy</text>
+<text x="107" y="205" text-anchor="middle" class="label-xs">Platform repo + App repo</text>
+<text x="107" y="216" text-anchor="middle" class="label-xs">separated by concern</text>
 
-  <rect x="508" y="100" width="85" height="52" rx="6" fill="#1a3320" stroke="#22c55e" stroke-width="1"/>
-  <text x="550" y="118" text-anchor="middle" fill="#fff" font-size="13">🔒</text>
-  <text x="550" y="132" text-anchor="middle" fill="#86efac" font-size="8.5">DynamoDB</text>
-  <text x="550" y="143" text-anchor="middle" fill="#64748b" font-size="7">State Locking</text>
+<!-- ── GITHUB ACTIONS box ── -->
+<rect x="210" y="94" width="260" height="135" rx="8" fill="#150d2e" stroke="#6d28d9" stroke-width="1.2" filter="url(#sh)"/>
+<text x="340" y="111" text-anchor="middle" class="zone-label" fill="#a78bfa">GITHUB ACTIONS · CI / CD</text>
 
-  <rect x="602" y="100" width="94" height="52" rx="6" fill="#1a3320" stroke="#22c55e" stroke-width="1"/>
-  <text x="649" y="118" text-anchor="middle" fill="#fff" font-size="13">🌐</text>
-  <text x="649" y="132" text-anchor="middle" fill="#86efac" font-size="8.5">VPC Module</text>
-  <text x="649" y="143" text-anchor="middle" fill="#64748b" font-size="7">Pub/Priv Subnets</text>
+<rect x="222" y="118" width="232" height="30" rx="5" class="pill-purple"/>
+<text x="338" y="130" text-anchor="middle" fill="#c4b5fd" font-size="8.5" font-weight="600">On Pull Request → infrastructure/</text>
+<text x="338" y="142" text-anchor="middle" class="label-xs">terraform fmt · terraform validate · terraform plan</text>
 
-  <rect x="414" y="162" width="282" height="38" rx="5" fill="#0d1f12" stroke="#15803d" stroke-width="0.8"/>
-  <text x="555" y="176" text-anchor="middle" fill="#86efac" font-size="8">ECR (Container Registry) · Route53 (DNS) · ALB (Load Balancer)</text>
-  <text x="555" y="189" text-anchor="middle" fill="#64748b" font-size="7.5">All provisioned via Terraform modules · Remote state in S3</text>
+<rect x="222" y="154" width="110" height="30" rx="5" class="pill-purple"/>
+<text x="277" y="166" text-anchor="middle" fill="#c4b5fd" font-size="8.5" font-weight="600">On Merge → main</text>
+<text x="277" y="178" text-anchor="middle" class="label-xs">docker build · ECR push</text>
 
-  <!-- ───── LANE 4: ARGOCD ───── -->
-  <rect x="726" y="72" width="354" height="140" rx="8" fill="url(#ciGrad)" stroke="#7c3aed" stroke-width="1.2" filter="url(#shadow)"/>
-  <text x="903" y="90" text-anchor="middle" fill="#c4b5fd" font-size="10" font-weight="700" letter-spacing="1">CD · ARGOCD GitOps</text>
+<rect x="340" y="154" width="114" height="30" rx="5" class="pill-purple"/>
+<text x="397" y="166" text-anchor="middle" fill="#c4b5fd" font-size="8.5" font-weight="600">Image Tag Update</text>
+<text x="397" y="178" text-anchor="middle" class="label-xs">commit to kubernetes/</text>
 
-  <rect x="740" y="100" width="150" height="52" rx="6" fill="#2d1b4e" stroke="#7c3aed" stroke-width="1"/>
-  <text x="815" y="118" text-anchor="middle" fill="#c4b5fd" font-size="8.5">👁️ Watches Git Repo</text>
-  <text x="815" y="130" text-anchor="middle" fill="#64748b" font-size="7.5">kubernetes/ + gitops/argocd/</text>
-  <text x="815" y="142" text-anchor="middle" fill="#64748b" font-size="7">Pull-based · No cluster creds in CI</text>
+<rect x="222" y="192" width="232" height="27" rx="5" fill="#0d0620" stroke="#4c1d95" stroke-width="0.8"/>
+<text x="338" y="205" text-anchor="middle" class="label-xs">Workflow files: terraform-plan.yml · terraform-apply.yml · docker-build-push.yml</text>
+<text x="338" y="215" text-anchor="middle" class="label-xs">Secrets: AWS_ACCESS_KEY_ID · AWS_SECRET_ACCESS_KEY stored in GitHub</text>
 
-  <rect x="900" y="100" width="166" height="52" rx="6" fill="#2d1b4e" stroke="#7c3aed" stroke-width="1"/>
-  <text x="983" y="118" text-anchor="middle" fill="#c4b5fd" font-size="8.5">🔄 Auto Sync</text>
-  <text x="983" y="130" text-anchor="middle" fill="#64748b" font-size="7.5">Desired state = Git state</text>
-  <text x="983" y="142" text-anchor="middle" fill="#64748b" font-size="7">Self-healing · Drift detection</text>
+<!-- ── ECR box ── -->
+<rect x="488" y="94" width="175" height="135" rx="8" fill="#0d1a14" stroke="#15803d" stroke-width="1.2" filter="url(#sh)"/>
+<text x="575" y="111" text-anchor="middle" class="zone-label" fill="#86efac">AMAZON ECR</text>
 
-  <rect x="740" y="162" width="326" height="38" rx="5" fill="#1a0f2e" stroke="#6d28d9" stroke-width="0.8"/>
-  <text x="903" y="176" text-anchor="middle" fill="#c4b5fd" font-size="8">AppProject CRD · Application CRD · Kustomize overlays (dev/prod)</text>
-  <text x="903" y="189" text-anchor="middle" fill="#64748b" font-size="7.5">Why ArgoCD over Jenkins CD: cluster creds never leave the cluster boundary</text>
+<rect x="500" y="118" width="150" height="45" rx="5" class="pill-green"/>
+<text x="575" y="134" text-anchor="middle" font-size="16">📦</text>
+<text x="575" y="148" text-anchor="middle" fill="#86efac" font-size="8.5" font-weight="600">Container Registry</text>
+<text x="575" y="159" text-anchor="middle" class="label-xs">IAM-native auth · no credentials</text>
 
-  <!-- ───── EKS CLUSTER (main box) ───── -->
-  <rect x="20" y="232" width="1060" height="310" rx="10" fill="url(#k8sGrad)" stroke="#3b82f6" stroke-width="1.5" filter="url(#shadow)"/>
-  <text x="550" y="252" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="700" letter-spacing="2">AWS EKS CLUSTER · us-east-1 · 2 Availability Zones · t3.medium Node Group</text>
+<rect x="500" y="170" width="68" height="20" rx="4" fill="#052e16" stroke="#16a34a" stroke-width="0.8"/>
+<text x="534" y="183" text-anchor="middle" fill="#86efac" font-size="7.5">product-catalog</text>
+<rect x="576" y="170" width="74" height="20" rx="4" fill="#052e16" stroke="#16a34a" stroke-width="0.8"/>
+<text x="613" y="183" text-anchor="middle" fill="#86efac" font-size="7.5">ad-service</text>
 
-  <!-- VPC boundary inside -->
-  <rect x="34" y="260" width="1032" height="270" rx="8" fill="#0d1a2e" stroke="#1e40af" stroke-width="1" stroke-dasharray="5,3"/>
-  <text x="60" y="275" fill="#3b82f6" font-size="8.5" font-weight="600">VPC: 10.0.0.0/16</text>
+<rect x="500" y="194" width="68" height="20" rx="4" fill="#052e16" stroke="#16a34a" stroke-width="0.8"/>
+<text x="534" y="207" text-anchor="middle" fill="#86efac" font-size="7.5">recommendation</text>
+<rect x="576" y="194" width="74" height="20" rx="4" fill="#052e16" stroke="#16a34a" stroke-width="0.8"/>
+<text x="613" y="207" text-anchor="middle" fill="#86efac" font-size="7.5">frontend</text>
 
-  <!-- Public Subnet -->
-  <rect x="44" y="282" width="490" height="236" rx="6" fill="#0a1628" stroke="#1e3a5f" stroke-width="1"/>
-  <text x="289" y="297" text-anchor="middle" fill="#60a5fa" font-size="8.5" font-weight="600">PUBLIC SUBNETS · 10.0.1.0/24 · 10.0.2.0/24</text>
+<!-- ── ARGOCD box ── -->
+<rect x="680" y="94" width="260" height="135" rx="8" fill="#150d2e" stroke="#6d28d9" stroke-width="1.2" filter="url(#sh)"/>
+<text x="810" y="111" text-anchor="middle" class="zone-label" fill="#a78bfa">ARGOCD · GitOps CD</text>
 
-  <!-- ALB -->
-  <rect x="58" y="306" width="120" height="56" rx="6" fill="#1e3a5f" stroke="#3b82f6" stroke-width="1"/>
-  <text x="118" y="324" text-anchor="middle" fill="#fff" font-size="14">⚖️</text>
-  <text x="118" y="339" text-anchor="middle" fill="#93c5fd" font-size="8.5" font-weight="600">ALB Ingress</text>
-  <text x="118" y="350" text-anchor="middle" fill="#64748b" font-size="7.5">AWS Load Balancer</text>
-  <text x="118" y="361" text-anchor="middle" fill="#64748b" font-size="7">Controller</text>
+<rect x="692" y="118" width="118" height="50" rx="5" class="pill-purple"/>
+<text x="751" y="134" text-anchor="middle" font-size="14">👁</text>
+<text x="751" y="148" text-anchor="middle" fill="#c4b5fd" font-size="8.5" font-weight="600">Watches Git Repo</text>
+<text x="751" y="159" text-anchor="middle" class="label-xs">kubernetes/ folder</text>
+<text x="751" y="168" text-anchor="middle" class="label-xs">polls every 3 min</text>
 
-  <!-- Route53 -->
-  <rect x="192" y="306" width="120" height="56" rx="6" fill="#1e3a5f" stroke="#3b82f6" stroke-width="1"/>
-  <text x="252" y="324" text-anchor="middle" fill="#fff" font-size="14">🌍</text>
-  <text x="252" y="339" text-anchor="middle" fill="#93c5fd" font-size="8.5" font-weight="600">Route 53</text>
-  <text x="252" y="350" text-anchor="middle" fill="#64748b" font-size="7.5">DNS routing to ALB</text>
-  <text x="252" y="361" text-anchor="middle" fill="#64748b" font-size="7">Custom domain</text>
+<rect x="818" y="118" width="110" height="50" rx="5" class="pill-purple"/>
+<text x="873" y="134" text-anchor="middle" font-size="14">🔄</text>
+<text x="873" y="148" text-anchor="middle" fill="#c4b5fd" font-size="8.5" font-weight="600">Auto Sync</text>
+<text x="873" y="159" text-anchor="middle" class="label-xs">drift detection</text>
+<text x="873" y="168" text-anchor="middle" class="label-xs">self-healing</text>
 
-  <!-- NAT GW -->
-  <rect x="326" y="306" width="120" height="56" rx="6" fill="#1e3a5f" stroke="#3b82f6" stroke-width="1"/>
-  <text x="386" y="324" text-anchor="middle" fill="#fff" font-size="14">🔀</text>
-  <text x="386" y="339" text-anchor="middle" fill="#93c5fd" font-size="8.5" font-weight="600">NAT Gateway</text>
-  <text x="386" y="350" text-anchor="middle" fill="#64748b" font-size="7.5">Private → Internet</text>
-  <text x="386" y="361" text-anchor="middle" fill="#64748b" font-size="7">Egress only</text>
+<rect x="692" y="176" width="236" height="42" rx="5" fill="#0d0620" stroke="#4c1d95" stroke-width="0.8"/>
+<text x="810" y="191" text-anchor="middle" fill="#a78bfa" font-size="8.5" font-weight="600">Why pull-based over Jenkins push-based?</text>
+<text x="810" y="203" text-anchor="middle" class="label-xs">Cluster credentials never leave the cluster boundary</text>
+<text x="810" y="213" text-anchor="middle" class="label-xs">AppProject CRD · Application CRD · gitops/argocd/</text>
 
-  <!-- IGW -->
-  <rect x="58" y="374" width="388" height="130" rx="6" fill="#071020" stroke="#1e3a5f" stroke-width="0.8" stroke-dasharray="4,2"/>
-  <text x="252" y="389" text-anchor="middle" fill="#60a5fa" font-size="7.5">Internet Gateway</text>
-  <rect x="70" y="396" width="100" height="40" rx="4" fill="#1e3a5f" stroke="#3b82f6" stroke-width="0.8"/>
-  <text x="120" y="411" text-anchor="middle" fill="#93c5fd" font-size="8">ArgoCD</text>
-  <text x="120" y="422" text-anchor="middle" fill="#64748b" font-size="7">GitOps CD</text>
-  <rect x="180" y="396" width="100" height="40" rx="4" fill="#1e3a5f" stroke="#3b82f6" stroke-width="0.8"/>
-  <text x="230" y="411" text-anchor="middle" fill="#93c5fd" font-size="8">ECR Pull</text>
-  <text x="230" y="422" text-anchor="middle" fill="#64748b" font-size="7">Image registry</text>
-  <rect x="290" y="396" width="142" height="40" rx="4" fill="#1e3a5f" stroke="#3b82f6" stroke-width="0.8"/>
-  <text x="361" y="411" text-anchor="middle" fill="#93c5fd" font-size="8">Cert Manager</text>
-  <text x="361" y="422" text-anchor="middle" fill="#64748b" font-size="7">TLS / HTTPS</text>
+<!-- ── TERRAFORM STATE box ── -->
+<rect x="958" y="94" width="222" height="135" rx="8" fill="#0d1a14" stroke="#15803d" stroke-width="1.2" filter="url(#sh)"/>
+<text x="1069" y="111" text-anchor="middle" class="zone-label" fill="#86efac">TERRAFORM STATE</text>
 
-  <text x="252" y="455" text-anchor="middle" fill="#1e40af" font-size="8" font-style="italic">Public subnets tagged: kubernetes.io/role/elb=1</text>
-  <text x="252" y="466" text-anchor="middle" fill="#1e40af" font-size="8" font-style="italic">Required for ALB controller discovery</text>
-  <text x="252" y="477" text-anchor="middle" fill="#1e40af" font-size="8" font-style="italic">IAM OIDC + IRSA for pod-level permissions</text>
-  <text x="252" y="488" text-anchor="middle" fill="#1e40af" font-size="8" font-style="italic">1 NAT GW per AZ for HA</text>
+<rect x="970" y="118" width="96" height="52" rx="5" class="pill-green"/>
+<text x="1018" y="136" text-anchor="middle" font-size="16">🪣</text>
+<text x="1018" y="150" text-anchor="middle" fill="#86efac" font-size="8.5" font-weight="600">S3 Bucket</text>
+<text x="1018" y="161" text-anchor="middle" class="label-xs">terraform.tfstate</text>
+<text x="1018" y="171" text-anchor="middle" class="label-xs">versioned · encrypted</text>
 
-  <!-- Private Subnets -->
-  <rect x="548" y="282" width="508" height="236" rx="6" fill="#0a1628" stroke="#1e4d6e" stroke-width="1"/>
-  <text x="802" y="297" text-anchor="middle" fill="#60a5fa" font-size="8.5" font-weight="600">PRIVATE SUBNETS · EKS NODE GROUPS · t3.medium · 10.0.10.0/24 · 10.0.11.0/24</text>
+<rect x="1074" y="118" width="96" height="52" rx="5" class="pill-green"/>
+<text x="1122" y="136" text-anchor="middle" font-size="16">🔒</text>
+<text x="1122" y="150" text-anchor="middle" fill="#86efac" font-size="8.5" font-weight="600">DynamoDB</text>
+<text x="1122" y="161" text-anchor="middle" class="label-xs">atomic lock</text>
+<text x="1122" y="171" text-anchor="middle" class="label-xs">prevents race cond.</text>
 
-  <!-- Microservice pods -->
-  <rect x="560" y="306" width="102" height="52" rx="5" fill="#0f2240" stroke="#2563eb" stroke-width="1"/>
-  <text x="611" y="323" text-anchor="middle" fill="#93c5fd" font-size="8" font-weight="600">product-catalog</text>
-  <text x="611" y="334" text-anchor="middle" fill="#64748b" font-size="7">Go · gRPC · Port 3550</text>
-  <text x="611" y="345" text-anchor="middle" fill="#4ade80" font-size="7">● Running</text>
-  <text x="611" y="354" text-anchor="middle" fill="#64748b" font-size="6.5">Deployment + Service</text>
+<rect x="970" y="178" width="200" height="40" rx="5" fill="#052e16" stroke="#16a34a" stroke-width="0.8"/>
+<text x="1070" y="193" text-anchor="middle" fill="#86efac" font-size="8.5" font-weight="600">bootstrap/ provisions these first</text>
+<text x="1070" y="205" text-anchor="middle" class="label-xs">then vpc/ and eks/ modules use it</text>
+<text x="1070" y="215" text-anchor="middle" class="label-xs">backend.tf in environments/dev/</text>
 
-  <rect x="672" y="306" width="102" height="52" rx="5" fill="#0f2240" stroke="#2563eb" stroke-width="1"/>
-  <text x="723" y="323" text-anchor="middle" fill="#93c5fd" font-size="8" font-weight="600">ad-service</text>
-  <text x="723" y="334" text-anchor="middle" fill="#64748b" font-size="7">Java · gRPC · Port 9555</text>
-  <text x="723" y="345" text-anchor="middle" fill="#4ade80" font-size="7">● Running</text>
-  <text x="723" y="354" text-anchor="middle" fill="#64748b" font-size="6.5">Deployment + Service</text>
 
-  <rect x="784" y="306" width="102" height="52" rx="5" fill="#0f2240" stroke="#2563eb" stroke-width="1"/>
-  <text x="835" y="323" text-anchor="middle" fill="#93c5fd" font-size="8" font-weight="600">recommendation</text>
-  <text x="835" y="334" text-anchor="middle" fill="#64748b" font-size="7">Python · Port 8080</text>
-  <text x="835" y="345" text-anchor="middle" fill="#4ade80" font-size="7">● Running</text>
-  <text x="835" y="354" text-anchor="middle" fill="#64748b" font-size="6.5">Deployment + Service</text>
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- ARROWS ROW 1                                                -->
+<!-- ═══════════════════════════════════════════════════════════ -->
 
-  <rect x="896" y="306" width="146" height="52" rx="5" fill="#0f2240" stroke="#2563eb" stroke-width="1"/>
-  <text x="969" y="323" text-anchor="middle" fill="#93c5fd" font-size="8" font-weight="600">frontend + proxy</text>
-  <text x="969" y="334" text-anchor="middle" fill="#64748b" font-size="7">Next.js · Envoy · Port 8080</text>
-  <text x="969" y="345" text-anchor="middle" fill="#4ade80" font-size="7">● Running</text>
-  <text x="969" y="354" text-anchor="middle" fill="#64748b" font-size="6.5">Ingress → ALB → Route53</text>
+<!-- Dev → GitHub Actions -->
+<line x1="195" y1="156" x2="210" y2="156" stroke="#3b82f6" stroke-width="2" marker-end="url(#a-blue)"/>
 
-  <!-- Namespace box -->
-  <rect x="560" y="368" width="482" height="40" rx="4" fill="#071020" stroke="#1e3a5f" stroke-width="0.8" stroke-dasharray="3,2"/>
-  <text x="801" y="382" text-anchor="middle" fill="#3b82f6" font-size="7.5" font-weight="600">Namespace: otel-demo</text>
-  <text x="801" y="393" text-anchor="middle" fill="#1e40af" font-size="7">Namespace · RBAC · ResourceQuota · NetworkPolicy · HorizontalPodAutoscaler</text>
+<!-- GitHub Actions → ECR -->
+<line x1="470" y1="156" x2="488" y2="156" stroke="#22c55e" stroke-width="2" marker-end="url(#a-green)"/>
+<text x="479" y="150" text-anchor="middle" fill="#22c55e" font-size="7">push</text>
 
-  <!-- Kafka + Valkey + Postgres row -->
-  <rect x="560" y="416" width="150" height="38" rx="4" fill="#1a1200" stroke="#b45309" stroke-width="0.8"/>
-  <text x="635" y="430" text-anchor="middle" fill="#fbbf24" font-size="8" font-weight="600">Kafka</text>
-  <text x="635" y="441" text-anchor="middle" fill="#64748b" font-size="7">Event streaming backbone</text>
-  <text x="635" y="450" text-anchor="middle" fill="#64748b" font-size="6.5">checkout → fraud → accounting</text>
+<!-- ECR → ArgoCD (pull) -->
+<line x1="663" y1="156" x2="680" y2="156" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#a-purple)"/>
+<text x="671" y="150" text-anchor="middle" fill="#7c3aed" font-size="7">pull</text>
 
-  <rect x="720" y="416" width="150" height="38" rx="4" fill="#0f1a1a" stroke="#0d9488" stroke-width="0.8"/>
-  <text x="795" y="430" text-anchor="middle" fill="#2dd4bf" font-size="8" font-weight="600">Valkey (Cache)</text>
-  <text x="795" y="441" text-anchor="middle" fill="#64748b" font-size="7">Cart service backend</text>
-  <text x="795" y="450" text-anchor="middle" fill="#64748b" font-size="6.5">In-memory · Redis-compatible</text>
+<!-- ArgoCD → Terraform State (reference) -->
+<line x1="940" y1="156" x2="958" y2="156" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#a-gray)"/>
 
-  <rect x="880" y="416" width="162" height="38" rx="4" fill="#1a0f1a" stroke="#9333ea" stroke-width="0.8"/>
-  <text x="961" y="430" text-anchor="middle" fill="#c084fc" font-size="8" font-weight="600">PostgreSQL</text>
-  <text x="961" y="441" text-anchor="middle" fill="#64748b" font-size="7">Accounting service DB</text>
-  <text x="961" y="450" text-anchor="middle" fill="#64748b" font-size="6.5">Persistent storage · PVC</text>
 
-  <!-- ───── MONITORING ───── -->
-  <rect x="20" y="556" width="1060" height="130" rx="10" fill="url(#monGrad)" stroke="#ea580c" stroke-width="1.5" filter="url(#shadow)"/>
-  <text x="550" y="574" text-anchor="middle" fill="#fb923c" font-size="11" font-weight="700" letter-spacing="2">OBSERVABILITY STACK · Prometheus · Grafana · Jaeger · OpenSearch · OTel Collector</text>
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- VERTICAL ARROW: Row 1 → EKS cluster                        -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<line x1="810" y1="229" x2="810" y2="250" stroke="#7c3aed" stroke-width="2" marker-end="url(#a-purple)"/>
+<text x="830" y="244" fill="#7c3aed" font-size="8">sync to cluster</text>
 
-  <rect x="34" y="582" width="175" height="90" rx="6" fill="#2a1200" stroke="#ea580c" stroke-width="1"/>
-  <text x="121" y="599" text-anchor="middle" fill="#fb923c" font-size="9" font-weight="700">OTel Collector</text>
-  <text x="121" y="612" text-anchor="middle" fill="#94a3b8" font-size="7.5">Central telemetry pipeline</text>
-  <text x="121" y="624" text-anchor="middle" fill="#64748b" font-size="7">Receives: traces, metrics, logs</text>
-  <text x="121" y="635" text-anchor="middle" fill="#64748b" font-size="7">Fans out to all backends</text>
-  <text x="121" y="646" text-anchor="middle" fill="#64748b" font-size="7">DaemonSet on every node</text>
-  <text x="121" y="658" text-anchor="middle" fill="#64748b" font-size="7">OTLP/gRPC receiver</text>
-  <text x="121" y="669" text-anchor="middle" fill="#fb923c" font-size="7">📡 All 26 services instrumented</text>
+<line x1="575" y1="229" x2="575" y2="250" stroke="#22c55e" stroke-width="2" marker-end="url(#a-green)"/>
+<text x="595" y="244" fill="#22c55e" font-size="8">pull image</text>
 
-  <rect x="219" y="582" width="175" height="90" rx="6" fill="#2a1200" stroke="#ea580c" stroke-width="1"/>
-  <text x="306" y="599" text-anchor="middle" fill="#fb923c" font-size="9" font-weight="700">Prometheus</text>
-  <text x="306" y="612" text-anchor="middle" fill="#94a3b8" font-size="7.5">Metrics time-series DB</text>
-  <text x="306" y="624" text-anchor="middle" fill="#64748b" font-size="7">Scrapes OTel Collector</text>
-  <text x="306" y="635" text-anchor="middle" fill="#64748b" font-size="7">kube-prometheus-stack</text>
-  <text x="306" y="646" text-anchor="middle" fill="#64748b" font-size="7">PrometheusRule CRDs</text>
-  <text x="306" y="657" text-anchor="middle" fill="#64748b" font-size="7">Custom alerting rules</text>
-  <text x="306" y="669" text-anchor="middle" fill="#fb923c" font-size="7">Helm values in monitoring/</text>
+<line x1="1069" y1="229" x2="1069" y2="250" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#a-green)"/>
+<text x="1089" y="244" fill="#15803d" font-size="8">state read</text>
 
-  <rect x="404" y="582" width="175" height="90" rx="6" fill="#2a1200" stroke="#ea580c" stroke-width="1"/>
-  <text x="491" y="599" text-anchor="middle" fill="#fb923c" font-size="9" font-weight="700">Grafana</text>
-  <text x="491" y="612" text-anchor="middle" fill="#94a3b8" font-size="7.5">Dashboards + Visualization</text>
-  <text x="491" y="624" text-anchor="middle" fill="#64748b" font-size="7">Sources: Prometheus, Jaeger</text>
-  <text x="491" y="635" text-anchor="middle" fill="#64748b" font-size="7">OpenSearch (logs)</text>
-  <text x="491" y="646" text-anchor="middle" fill="#64748b" font-size="7">Custom dashboard JSON</text>
-  <text x="491" y="657" text-anchor="middle" fill="#64748b" font-size="7">in monitoring/grafana/</text>
-  <text x="491" y="669" text-anchor="middle" fill="#fb923c" font-size="7">External secret for creds</text>
 
-  <rect x="589" y="582" width="175" height="90" rx="6" fill="#2a1200" stroke="#ea580c" stroke-width="1"/>
-  <text x="676" y="599" text-anchor="middle" fill="#fb923c" font-size="9" font-weight="700">Jaeger</text>
-  <text x="676" y="612" text-anchor="middle" fill="#94a3b8" font-size="7.5">Distributed Tracing UI</text>
-  <text x="676" y="624" text-anchor="middle" fill="#64748b" font-size="7">Visualizes request flows</text>
-  <text x="676" y="635" text-anchor="middle" fill="#64748b" font-size="7">Across all 26 services</text>
-  <text x="676" y="646" text-anchor="middle" fill="#64748b" font-size="7">Trace ID propagation</text>
-  <text x="676" y="657" text-anchor="middle" fill="#64748b" font-size="7">via OTel SDK</text>
-  <text x="676" y="669" text-anchor="middle" fill="#fb923c" font-size="7">End-to-end latency tracing</text>
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- AWS EKS CLUSTER                                             -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<rect x="20" y="250" width="1160" height="380" rx="10" fill="#071020" stroke="#1e3a5f" stroke-width="1.5" filter="url(#sh)"/>
+<text x="600" y="270" text-anchor="middle" class="zone-label" fill="#60a5fa" font-size="12">AWS EKS CLUSTER · us-east-1 · Kubernetes v1.29</text>
 
-  <rect x="774" y="582" width="175" height="90" rx="6" fill="#2a1200" stroke="#ea580c" stroke-width="1"/>
-  <text x="861" y="599" text-anchor="middle" fill="#fb923c" font-size="9" font-weight="700">OpenSearch</text>
-  <text x="861" y="612" text-anchor="middle" fill="#94a3b8" font-size="7.5">Log Aggregation</text>
-  <text x="861" y="624" text-anchor="middle" fill="#64748b" font-size="7">Receives structured logs</text>
-  <text x="861" y="635" text-anchor="middle" fill="#64748b" font-size="7">from OTel Collector</text>
-  <text x="861" y="646" text-anchor="middle" fill="#64748b" font-size="7">Log search + analytics</text>
-  <text x="861" y="657" text-anchor="middle" fill="#64748b" font-size="7">Grafana log panel source</text>
-  <text x="861" y="669" text-anchor="middle" fill="#fb923c" font-size="7">Security plugin disabled (demo)</text>
+<!-- VPC boundary -->
+<rect x="34" y="278" width="1132" height="340" rx="8" fill="#050e1c" stroke="#1e40af" stroke-width="1" stroke-dasharray="6,3"/>
+<text x="60" y="294" fill="#1d4ed8" font-size="8.5" font-weight="700">VPC: 10.0.0.0/16</text>
 
-  <rect x="959" y="582" width="107" height="90" rx="6" fill="#1a0a00" stroke="#c2410c" stroke-width="1"/>
-  <text x="1012" y="602" text-anchor="middle" fill="#fb923c" font-size="8.5" font-weight="700">Security</text>
-  <text x="1012" y="615" text-anchor="middle" fill="#94a3b8" font-size="7.5">Trivy scan</text>
-  <text x="1012" y="626" text-anchor="middle" fill="#64748b" font-size="7">Container CVE</text>
-  <text x="1012" y="637" text-anchor="middle" fill="#94a3b8" font-size="7.5">SonarQube</text>
-  <text x="1012" y="648" text-anchor="middle" fill="#64748b" font-size="7">SAST code scan</text>
-  <text x="1012" y="659" text-anchor="middle" fill="#94a3b8" font-size="7.5">IAM IRSA</text>
-  <text x="1012" y="670" text-anchor="middle" fill="#64748b" font-size="7">Pod-level AWS perms</text>
+<!-- ── PUBLIC SUBNETS ── -->
+<rect x="46" y="300" width="400" height="300" rx="7" fill="#040c18" stroke="#1e3a5f" stroke-width="1"/>
+<text x="246" y="316" text-anchor="middle" fill="#3b82f6" font-size="9" font-weight="700">PUBLIC SUBNETS · 10.0.1.0/24 (AZ-a) · 10.0.2.0/24 (AZ-b)</text>
 
-  <!-- ───── ARROWS ───── -->
-  <!-- Dev → CI -->
-  <line x1="195" y1="142" x2="210" y2="142" stroke="#4a9eff" stroke-width="1.5" marker-end="url(#arrow)"/>
+<!-- Internet arrow into ALB -->
+<text x="96" y="336" text-anchor="middle" fill="#94a3b8" font-size="8">🌐 Internet</text>
+<line x1="96" y1="340" x2="96" y2="355" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#a-blue)"/>
 
-  <!-- CI → AWS -->
-  <line x1="385" y1="142" x2="400" y2="142" stroke="#4a9eff" stroke-width="1.5" marker-end="url(#arrow)"/>
+<!-- ALB -->
+<rect x="58" y="358" width="150" height="58" rx="6" class="pill-blue" filter="url(#sh)"/>
+<circle cx="68" cy="368" r="5" fill="#22c55e" filter="url(#glow-green)"/>
+<text x="78" y="372" fill="#22c55e" font-size="7.5" font-weight="700">RUNNING</text>
+<text x="133" y="385" text-anchor="middle" font-size="18">⚖️</text>
+<text x="133" y="400" text-anchor="middle" fill="#93c5fd" font-size="8.5" font-weight="600">ALB Ingress</text>
+<text x="133" y="411" text-anchor="middle" class="label-xs">AWS Load Balancer Controller</text>
+<text x="133" y="421" text-anchor="middle" class="label-xs">path-based routing</text>
 
-  <!-- CI → ArgoCD -->
-  <path d="M297,212 L297,232 L726,232" stroke="#a78bfa" stroke-width="1.2" fill="none" stroke-dasharray="5,3" marker-end="url(#arrow-purple)"/>
-  <text x="500" y="228" text-anchor="middle" fill="#7c3aed" font-size="7">updates K8s manifests in Git → ArgoCD detects and syncs</text>
+<!-- Route53 -->
+<rect x="222" y="358" width="150" height="58" rx="6" class="pill-blue" filter="url(#sh)"/>
+<circle cx="232" cy="368" r="5" fill="#22c55e" filter="url(#glow-green)"/>
+<text x="242" y="372" fill="#22c55e" font-size="7.5" font-weight="700">RUNNING</text>
+<text x="297" y="385" text-anchor="middle" font-size="18">🌍</text>
+<text x="297" y="400" text-anchor="middle" fill="#93c5fd" font-size="8.5" font-weight="600">Route 53</text>
+<text x="297" y="411" text-anchor="middle" class="label-xs">DNS → ALB</text>
+<text x="297" y="421" text-anchor="middle" class="label-xs">custom domain</text>
 
-  <!-- AWS → EKS -->
-  <line x1="555" y1="212" x2="555" y2="232" stroke="#4ade80" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+<!-- NAT Gateway -->
+<rect x="58" y="428" width="150" height="52" rx="6" class="pill-blue"/>
+<text x="133" y="448" text-anchor="middle" font-size="16">🔀</text>
+<text x="133" y="462" text-anchor="middle" fill="#93c5fd" font-size="8.5" font-weight="600">NAT Gateway × 2</text>
+<text x="133" y="473" text-anchor="middle" class="label-xs">one per AZ · HA egress</text>
 
-  <!-- ArgoCD → EKS -->
-  <line x1="903" y1="212" x2="903" y2="232" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+<!-- Internet Gateway -->
+<rect x="222" y="428" width="150" height="52" rx="6" class="pill-blue"/>
+<text x="297" y="448" text-anchor="middle" font-size="16">🌐</text>
+<text x="297" y="462" text-anchor="middle" fill="#93c5fd" font-size="8.5" font-weight="600">Internet Gateway</text>
+<text x="297" y="473" text-anchor="middle" class="label-xs">public subnet outbound</text>
 
-  <!-- EKS → Monitoring -->
-  <line x1="550" y1="542" x2="550" y2="556" stroke="#fb923c" stroke-width="1.5" marker-end="url(#arrow-orange)"/>
+<!-- Public subnet notes -->
+<rect x="58" y="490" width="314" height="52" rx="5" fill="#030810" stroke="#1e3a5f" stroke-width="0.8"/>
+<text x="215" y="505" text-anchor="middle" fill="#3b82f6" font-size="8" font-weight="600">Subnet Tags for ALB Discovery</text>
+<text x="215" y="517" text-anchor="middle" class="label-xs">kubernetes.io/role/elb=1 · kubernetes.io/cluster/otel-demo-dev=shared</text>
+<text x="215" y="529" text-anchor="middle" class="label-xs">Required so ALB Ingress Controller can discover and provision the load balancer</text>
+<text x="215" y="540" text-anchor="middle" class="label-xs">IAM IRSA: pods get AWS permissions via OIDC — no node-level keys</text>
 
-  <!-- Internet → ALB -->
-  <line x1="118" y1="260" x2="118" y2="282" stroke="#4a9eff" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arrow)"/>
-  <text x="135" y="275" fill="#3b82f6" font-size="7">Internet</text>
+<!-- ── PRIVATE SUBNETS ── -->
+<rect x="460" y="300" width="692" height="300" rx="7" fill="#030d1c" stroke="#1e3a5f" stroke-width="1"/>
+<text x="806" y="316" text-anchor="middle" fill="#3b82f6" font-size="9" font-weight="700">PRIVATE SUBNETS · 10.0.10.0/24 (AZ-a) · 10.0.11.0/24 (AZ-b) · EKS NODE GROUPS · t3.medium</text>
 
-  <!-- Legend -->
-  <rect x="20" y="697" width="1060" height="75" rx="6" fill="#070d1a" stroke="#1e293b" stroke-width="1"/>
-  <text x="40" y="714" fill="#94a3b8" font-size="8.5" font-weight="700">KEY DESIGN DECISIONS</text>
-  <text x="40" y="728" fill="#64748b" font-size="7.5">🔵 EKS over ECS — Kubernetes API is portable; ECS is AWS-proprietary</text>
-  <text x="40" y="740" fill="#64748b" font-size="7.5">🔵 ArgoCD pull-based CD — Cluster credentials never leave cluster boundary (vs Jenkins push-based)</text>
-  <text x="40" y="752" fill="#64748b" font-size="7.5">🔵 S3+DynamoDB state — Prevents race conditions when two engineers run terraform apply simultaneously</text>
-  <text x="40" y="764" fill="#64748b" font-size="7.5">🔵 ALB Ingress — 1 ALB for all services (~$18/mo) vs individual LoadBalancers ($18/svc/mo); multi-stage Docker → 20MB images vs 800MB</text>
+<!-- Namespace label -->
+<rect x="472" y="324" width="668" height="16" rx="4" fill="#071428" stroke="#1e3a5f" stroke-width="0.8"/>
+<text x="806" y="334" text-anchor="middle" fill="#3b82f6" font-size="7.5" font-weight="600">namespace: otel-demo · RBAC · ResourceQuota · NetworkPolicy</text>
 
-  <text x="560" y="728" fill="#64748b" font-size="7.5">⚡ CI Flow: PR → GitHub Actions (fmt, validate, plan) → Merge → Docker build → ECR push → ArgoCD sync</text>
-  <text x="560" y="740" fill="#64748b" font-size="7.5">⚡ Two-repo strategy: Platform repo (infra, K8s, GitOps) + App repo (source, Dockerfiles, app CI)</text>
-  <text x="560" y="752" fill="#64748b" font-size="7.5">⚡ IRSA (IAM Roles for Service Accounts) — pods get AWS permissions without node-level IAM keys</text>
-  <text x="560" y="764" fill="#64748b" font-size="7.5">⚡ Private subnets for EKS nodes — no direct internet access; NAT GW for outbound; ALB in public subnet</text>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3NTc0Mjc1Yi1lMzJkLTRhNTctYjY4Zi01MjEzM2EzMzMwMzQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaMINRwzmG9tbs6ckzJQkmocAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphN2I4MTQxZS1jYzYwLTQ2ZmItYWU5NC0xZjdiYzI1MmY4Y2ZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNowZX04rERyFRCMfIM4HrZtAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggJf0dM13SZfESOOujaWhbjt9ERdp33+F+PuWNUJLxteWkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaHGSNTjzWTSryUzWrEw1zQoAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIIkuuFlWov2MQEJmc6taKG/sK6NTbIoXebSGdaiI6XFKZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GWVeZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjc1NzQyNzViLWUzMmQtNGE1Ny1iNjhmLTUyMTMzYTMzMzAzNC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjc5OTFlNGQzLThiNzItNGFiNS05NjcwLWM4Mjg5NDE4YzA4NnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAl/R0zXdJl8RI466NpaFuO30RF2nff4X4+5Y1QkvG15aJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggDCupPlj+QcNWdBHHEheizx34o0wd8NBM6adPO2YcMe2iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggXIIVm47QpuKBzguhHp4nZF6kHsAstJYdScZsYO7Pz3x0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQDIvXt+G+Enade9zUa6cTOHiGKf2Anxsh85DEsN6tDzsv2VSTv7PxgVzn2EKpJntI9r9nUhTopvxp5nDZtZCAto=</c2pa:manifest></metadata></svg>
+<!-- ── POD CARDS row 1 ── -->
+<!-- product-catalog -->
+<rect x="474" y="346" width="155" height="68" rx="6" class="pill-blue" filter="url(#sh)"/>
+<circle cx="486" cy="356" r="5" fill="#22c55e" filter="url(#glow-green)"/>
+<text x="498" y="360" fill="#22c55e" font-size="7.5" font-weight="700">● RUNNING  2/2</text>
+<text x="551" y="376" text-anchor="middle" fill="#93c5fd" font-size="9" font-weight="700">product-catalog</text>
+<text x="551" y="388" text-anchor="middle" class="label-xs">Go · gRPC · Port 3550</text>
+<text x="551" y="399" text-anchor="middle" class="label-xs">multi-stage · ~20MB image</text>
+<text x="551" y="410" text-anchor="middle" class="label-xs">Deployment + ClusterIP Service</text>
+
+<!-- ad-service -->
+<rect x="638" y="346" width="155" height="68" rx="6" class="pill-blue" filter="url(#sh)"/>
+<circle cx="650" cy="356" r="5" fill="#22c55e" filter="url(#glow-green)"/>
+<text x="662" y="360" fill="#22c55e" font-size="7.5" font-weight="700">● RUNNING  2/2</text>
+<text x="715" y="376" text-anchor="middle" fill="#93c5fd" font-size="9" font-weight="700">ad-service</text>
+<text x="715" y="388" text-anchor="middle" class="label-xs">Java · gRPC · Port 9555</text>
+<text x="715" y="399" text-anchor="middle" class="label-xs">Gradle + JRE · ~180MB image</text>
+<text x="715" y="410" text-anchor="middle" class="label-xs">Deployment + ClusterIP Service</text>
+
+<!-- recommendation -->
+<rect x="802" y="346" width="155" height="68" rx="6" class="pill-blue" filter="url(#sh)"/>
+<circle cx="814" cy="356" r="5" fill="#22c55e" filter="url(#glow-green)"/>
+<text x="826" y="360" fill="#22c55e" font-size="7.5" font-weight="700">● RUNNING  2/2</text>
+<text x="879" y="376" text-anchor="middle" fill="#93c5fd" font-size="9" font-weight="700">recommendation</text>
+<text x="879" y="388" text-anchor="middle" class="label-xs">Python · gRPC · Port 8080</text>
+<text x="879" y="399" text-anchor="middle" class="label-xs">slim + layer-cached · ~130MB</text>
+<text x="879" y="410" text-anchor="middle" class="label-xs">Deployment + ClusterIP Service</text>
+
+<!-- frontend -->
+<rect x="966" y="346" width="174" height="68" rx="6" class="pill-blue" filter="url(#sh)"/>
+<circle cx="978" cy="356" r="5" fill="#22c55e" filter="url(#glow-green)"/>
+<text x="990" y="360" fill="#22c55e" font-size="7.5" font-weight="700">● RUNNING  2/2</text>
+<text x="1053" y="376" text-anchor="middle" fill="#93c5fd" font-size="9" font-weight="700">frontend + proxy</text>
+<text x="1053" y="388" text-anchor="middle" class="label-xs">Next.js · Envoy · Port 8080</text>
+<text x="1053" y="399" text-anchor="middle" class="label-xs">Ingress → ALB → Route53</text>
+<text x="1053" y="410" text-anchor="middle" class="label-xs">Deployment + ClusterIP + Ingress</text>
+
+<!-- ── POD CARDS row 2 ── -->
+<!-- checkout -->
+<rect x="474" y="424" width="120" height="58" rx="6" class="pill-blue"/>
+<circle cx="486" cy="434" r="4" fill="#22c55e"/>
+<text x="534" y="444" text-anchor="middle" fill="#93c5fd" font-size="8.5" font-weight="600">checkout</text>
+<text x="534" y="455" text-anchor="middle" class="label-xs">Go · gRPC</text>
+<text x="534" y="466" text-anchor="middle" class="label-xs">orchestrates flow</text>
+<text x="534" y="477" text-anchor="middle" class="label-xs">● 2/2 Running</text>
+
+<!-- cart -->
+<rect x="602" y="424" width="120" height="58" rx="6" class="pill-blue"/>
+<circle cx="614" cy="434" r="4" fill="#22c55e"/>
+<text x="662" y="444" text-anchor="middle" fill="#93c5fd" font-size="8.5" font-weight="600">cart</text>
+<text x="662" y="455" text-anchor="middle" class="label-xs">.NET · gRPC</text>
+<text x="662" y="466" text-anchor="middle" class="label-xs">Valkey backend</text>
+<text x="662" y="477" text-anchor="middle" class="label-xs">● 2/2 Running</text>
+
+<!-- payment -->
+<rect x="730" y="424" width="120" height="58" rx="6" class="pill-blue"/>
+<circle cx="742" cy="434" r="4" fill="#22c55e"/>
+<text x="790" y="444" text-anchor="middle" fill="#93c5fd" font-size="8.5" font-weight="600">payment</text>
+<text x="790" y="455" text-anchor="middle" class="label-xs">TypeScript · gRPC</text>
+<text x="790" y="466" text-anchor="middle" class="label-xs">payment processing</text>
+<text x="790" y="477" text-anchor="middle" class="label-xs">● 2/2 Running</text>
+
+<!-- shipping -->
+<rect x="858" y="424" width="120" height="58" rx="6" class="pill-blue"/>
+<circle cx="870" cy="434" r="4" fill="#22c55e"/>
+<text x="918" y="444" text-anchor="middle" fill="#93c5fd" font-size="8.5" font-weight="600">shipping</text>
+<text x="918" y="455" text-anchor="middle" class="label-xs">Rust · gRPC</text>
+<text x="918" y="466" text-anchor="middle" class="label-xs">cost calculation</text>
+<text x="918" y="477" text-anchor="middle" class="label-xs">● 2/2 Running</text>
+
+<!-- kafka + valkey + postgres -->
+<rect x="986" y="424" width="80" height="58" rx="5" fill="#1a1200" stroke="#b45309" stroke-width="0.8"/>
+<text x="1026" y="440" text-anchor="middle" fill="#fbbf24" font-size="8.5" font-weight="600">Kafka</text>
+<text x="1026" y="452" text-anchor="middle" class="label-xs">event stream</text>
+<text x="1026" y="463" text-anchor="middle" class="label-xs">checkout →</text>
+<text x="1026" y="474" text-anchor="middle" class="label-xs">fraud · acctg</text>
+
+<rect x="1074" y="424" width="66" height="58" rx="5" fill="#0f1a1a" stroke="#0d9488" stroke-width="0.8"/>
+<text x="1107" y="440" text-anchor="middle" fill="#2dd4bf" font-size="8.5" font-weight="600">Valkey</text>
+<text x="1107" y="452" text-anchor="middle" class="label-xs">cart cache</text>
+<text x="1107" y="463" text-anchor="middle" class="label-xs">Redis-compat</text>
+<text x="1107" y="474" text-anchor="middle" class="label-xs">in-memory</text>
+
+<!-- remaining services summary -->
+<rect x="474" y="492" width="668" height="36" rx="5" fill="#030810" stroke="#1e3a5f" stroke-width="0.8"/>
+<text x="808" y="507" text-anchor="middle" fill="#3b82f6" font-size="8" font-weight="600">Also Running: currency (C++) · email (Ruby) · quote (PHP) · fraud-detection (Kotlin) · accounting (.NET) · image-provider (Go) · flagd · postgres · opensearch</text>
+<text x="808" y="521" text-anchor="middle" class="label-xs">All deployed via ArgoCD · Manifests in kubernetes/deployments/ · kubernetes/services/ · kubernetes/ingress/</text>
+
+<!-- ALB arrow to pods -->
+<line x1="133" y1="416" x2="460" y2="380" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a-blue)"/>
+<text x="280" y="390" text-anchor="middle" fill="#3b82f6" font-size="7.5">routes traffic</text>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- ROW 3: DESIGN DECISIONS FOOTER                              -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<rect x="20" y="644" width="1160" height="196" rx="10" fill="#0a1020" stroke="#1e293b" stroke-width="1" filter="url(#sh)"/>
+<text x="600" y="662" text-anchor="middle" class="zone-label" fill="#94a3b8" font-size="10">KEY DESIGN DECISIONS</text>
+
+<!-- Decision cards -->
+<!-- Card 1 -->
+<rect x="32" y="670" width="270" height="158" rx="7" fill="#0d1a2e" stroke="#1e3a5f" stroke-width="1"/>
+<text x="167" y="688" text-anchor="middle" fill="#60a5fa" font-size="9" font-weight="700">NETWORKING</text>
+<text x="167" y="702" text-anchor="middle" class="label-xs">EKS nodes in private subnets</text>
+<text x="167" y="713" text-anchor="middle" class="label-xs">No direct inbound internet access</text>
+<line x1="44" y1="718" x2="290" y2="718" stroke="#1e3a5f" stroke-width="0.8"/>
+<text x="167" y="732" text-anchor="middle" fill="#60a5fa" font-size="8.5" font-weight="600">ALB Ingress vs per-service LB</text>
+<text x="167" y="744" text-anchor="middle" class="label-xs">1 ALB = ~$18/month</text>
+<text x="167" y="755" text-anchor="middle" class="label-xs">14 LBs = ~$252/month</text>
+<text x="167" y="766" text-anchor="middle" class="label-xs">Single Ingress YAML routes all traffic</text>
+<line x1="44" y1="771" x2="290" y2="771" stroke="#1e3a5f" stroke-width="0.8"/>
+<text x="167" y="784" text-anchor="middle" fill="#60a5fa" font-size="8.5" font-weight="600">1 NAT GW per AZ</text>
+<text x="167" y="796" text-anchor="middle" class="label-xs">AZ-a fails → AZ-b nodes unaffected</text>
+<text x="167" y="808" text-anchor="middle" class="label-xs">HA egress by design</text>
+<text x="167" y="819" text-anchor="middle" class="label-xs">Route table per AZ, not shared</text>
+
+<!-- Card 2 -->
+<rect x="314" y="670" width="270" height="158" rx="7" fill="#0d1a2e" stroke="#1e3a5f" stroke-width="1"/>
+<text x="449" y="688" text-anchor="middle" fill="#a78bfa" font-size="9" font-weight="700">GITOPS STRATEGY</text>
+<text x="449" y="702" text-anchor="middle" class="label-xs">Two-repo model: Platform + App</text>
+<text x="449" y="713" text-anchor="middle" class="label-xs">Separate concerns, separate access</text>
+<line x1="326" y1="718" x2="572" y2="718" stroke="#1e3a5f" stroke-width="0.8"/>
+<text x="449" y="732" text-anchor="middle" fill="#a78bfa" font-size="8.5" font-weight="600">ArgoCD pull vs Jenkins push</text>
+<text x="449" y="744" text-anchor="middle" class="label-xs">Jenkins: CI pushes to cluster</text>
+<text x="449" y="755" text-anchor="middle" class="label-xs">→ cluster creds stored in Jenkins</text>
+<text x="449" y="766" text-anchor="middle" class="label-xs">ArgoCD: pulls from Git inside cluster</text>
+<text x="449" y="777" text-anchor="middle" class="label-xs">→ creds never leave the cluster</text>
+<line x1="326" y1="782" x2="572" y2="782" stroke="#1e3a5f" stroke-width="0.8"/>
+<text x="449" y="796" text-anchor="middle" fill="#a78bfa" font-size="8.5" font-weight="600">Drift detection</text>
+<text x="449" y="808" text-anchor="middle" class="label-xs">Manual change to cluster?</text>
+<text x="449" y="819" text-anchor="middle" class="label-xs">ArgoCD detects and reverts</text>
+
+<!-- Card 3 -->
+<rect x="596" y="670" width="270" height="158" rx="7" fill="#0d1a2e" stroke="#1e3a5f" stroke-width="1"/>
+<text x="731" y="688" text-anchor="middle" fill="#86efac" font-size="9" font-weight="700">TERRAFORM STATE</text>
+<text x="731" y="702" text-anchor="middle" class="label-xs">Remote backend: S3 + DynamoDB</text>
+<text x="731" y="713" text-anchor="middle" class="label-xs">Not local — enables team collaboration</text>
+<line x1="608" y1="718" x2="854" y2="718" stroke="#1e3a5f" stroke-width="0.8"/>
+<text x="731" y="732" text-anchor="middle" fill="#86efac" font-size="8.5" font-weight="600">Why DynamoDB locking?</text>
+<text x="731" y="744" text-anchor="middle" class="label-xs">Dev A + Dev B both run tf apply</text>
+<text x="731" y="755" text-anchor="middle" class="label-xs">Both read same state → both write back</text>
+<text x="731" y="766" text-anchor="middle" class="label-xs">→ state file corrupted</text>
+<text x="731" y="777" text-anchor="middle" class="label-xs">DynamoDB: atomic lock, one wins</text>
+<line x1="608" y1="782" x2="854" y2="782" stroke="#1e3a5f" stroke-width="0.8"/>
+<text x="731" y="796" text-anchor="middle" fill="#86efac" font-size="8.5" font-weight="600">S3 versioning</text>
+<text x="731" y="808" text-anchor="middle" class="label-xs">Bad apply corrupts state?</text>
+<text x="731" y="819" text-anchor="middle" class="label-xs">Roll back to previous S3 version</text>
+
+<!-- Card 4 -->
+<rect x="878" y="670" width="290" height="158" rx="7" fill="#0d1a2e" stroke="#1e3a5f" stroke-width="1"/>
+<text x="1023" y="688" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="700">DOCKER · EKS</text>
+<text x="1023" y="702" text-anchor="middle" class="label-xs">Multi-stage builds per language</text>
+<text x="1023" y="713" text-anchor="middle" class="label-xs">Build tools excluded from final image</text>
+<line x1="890" y1="718" x2="1156" y2="718" stroke="#1e3a5f" stroke-width="0.8"/>
+<text x="1023" y="732" text-anchor="middle" fill="#fbbf24" font-size="8.5" font-weight="600">Image size reduction</text>
+<text x="1023" y="744" text-anchor="middle" class="label-xs">Go: 800MB → 20MB  (97.5% smaller)</text>
+<text x="1023" y="755" text-anchor="middle" class="label-xs">Java: 600MB → 180MB  (70% smaller)</text>
+<text x="1023" y="766" text-anchor="middle" class="label-xs">Python: 1GB → 130MB  (87% smaller)</text>
+<line x1="890" y1="771" x2="1156" y2="771" stroke="#1e3a5f" stroke-width="0.8"/>
+<text x="1023" y="784" text-anchor="middle" fill="#fbbf24" font-size="8.5" font-weight="600">EKS over ECS</text>
+<text x="1023" y="796" text-anchor="middle" class="label-xs">ECS is AWS-proprietary tooling</text>
+<text x="1023" y="808" text-anchor="middle" class="label-xs">EKS = standard Kubernetes API</text>
+<text x="1023" y="819" text-anchor="middle" class="label-xs">Manifests portable across clouds</text>
+
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToyNzU2Y2VjZi00NjE4LTQ5OTctOGJmNC04MDQxMTI1OGE5NzQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaDxwvc/pdyaou1T4PyunZ68AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowMWQxMTAyNi05OWUwLTRmZTAtOTUyZS1lZDFlZjAxNDQ5NmVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoJaepl5RRoEwn84O2023/WwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggX8GPpxNqyfKHU6hImzZ0wuRVXxfXK5nOQG5/C37z1lCkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaMg/BCgX46B3eKFu6Z8qsxwAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIIGtjVHu/LTxZEzHDFGKoUUfTrC2X9wDkuTR3iV7vr3KZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GX5jZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjI3NTZjZWNmLTQ2MTgtNDk5Ny04YmY0LTgwNDExMjU4YTk3NC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmYyZjU5ZTE0LTJiYzEtNGI2MS04YzhlLWY5YmJlY2VlNzI5Y3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBfwY+nE2rJ8odTqEibNnTC5FVfF9crmc5Abn8LfvPWUKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg5QsQ0AaESl4OEhfG7VX+idGewmy40klEmHi0ft0Wem+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggapC6rDFu9XslRSAV8ih86Vfx13bUiNklNKFqdpPte7N0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQI9NIs0uneLjRoD136sIdlnuhPQOHNis6LdEaPNmhVffw277UMZ5F3D49OUEz6Bz6p1nUdWL7vduW9f6EIIAELA=</c2pa:manifest></metadata></svg>
