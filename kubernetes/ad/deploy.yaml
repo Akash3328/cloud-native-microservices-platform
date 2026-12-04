@@ -62,5 +62,3 @@ spec:
           resources:
             limits:
               memory: 300Mi
-          volumeMounts:
-      volumes:
