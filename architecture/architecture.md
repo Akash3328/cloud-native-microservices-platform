@@ -10,7 +10,7 @@ Each service runs inside its own Docker container and communicates over the netw
 
 During local development, Docker Compose manages all services.
 
-In later stages, Docker Compose will be replaced by Kubernetes running on AWS Elastic Kubernetes Service (EKS).
+Kubernetes manifests and Terraform VPC/EKS modules exist in this repository. They have not been verified as a live AWS EKS deployment.
 
 ---
 
@@ -71,4 +71,4 @@ Event Driven
 
 Observability Enabled
 
-GitOps Ready
+GitOps planned (Argo CD is not installed)

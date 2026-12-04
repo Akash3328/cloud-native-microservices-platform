@@ -67,7 +67,7 @@ Benefits:
 
 Container images are stored in a centralized registry.
 
-During this project, images will later be pushed to Amazon ECR for Kubernetes deployments.
+CI currently pushes the Product Catalog image to Docker Hub when repository secrets are configured. Amazon ECR is not implemented yet.
 
 ---
 

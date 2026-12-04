@@ -1,13 +1,29 @@
 # Terraform
 **/.terraform/
 *.tfstate
-*.tfstate.backup
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
 *.tfvars
+!*.tfvars.example
+backend.hcl
 .terraform.lock.hcl
 
-# AWS
+# AWS / SSH
 *.pem
+*.key
 .aws/
+
+# Kubernetes local config
+kubeconfig
+kubeconfig.*
 
 # Logs
 *.log
@@ -21,9 +37,12 @@ __pycache__/
 
 # Environment
 .env
+.env.*
+!.env.example
 
-# VS Code
+# IDE
 .vscode/
+.idea/
 
 # Windows
 Thumbs.db
